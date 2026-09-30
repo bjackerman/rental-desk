@@ -1,0 +1,12 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const s=fs.readFileSync('app/RentalDesk.tsx','utf8');
+const expr=s.match(/requiredFeatures.every\(f=>(.*?)\)&&r.beds/s)[1].replace("r[f as 'laundry'|'garage'|'pets']","r[f]");
+const matches=new Function('r','f','return '+expr);
+for(const pets of ['Unknown','Select units','Listed','Confirmed',undefined])assert.equal(matches({pets},'pets'),true);
+assert.equal(matches({pets:'No'},'pets'),false);
+const rows=JSON.parse(fs.readFileSync('data/listings.json'));
+const expected=rows.filter(r=>r.pets!=='No').length;
+assert.equal(rows.filter(r=>matches(r,'pets')).length,expected);
+assert.ok(expected>rows.length*.9,'Sparse pet data must not wipe out research leads');
+assert.ok(s.includes("feature==='Pets possible (include unknown)'&&r.pets!=='No'"));
+console.log('PASS: sparse pet evidence retains leads; explicit No excluded; both controls agree');

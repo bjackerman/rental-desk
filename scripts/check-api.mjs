@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const origin='http://localhost:5173';const rows=JSON.parse(fs.readFileSync('data/listings.json','utf8'));
+const r={...rows[0],id:'local-validation-only',name:'Local validation record',status:'Archived'};
+const post=(path,body)=>fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json','Origin':origin},body:JSON.stringify(body)});
+assert.equal((await post('/api/candidates',r)).status,200);
+const saved=await(await fetch(origin+'/api/candidates')).json();assert.ok(saved.rows.some(x=>x.id===r.id&&x.status==='Archived'));
+assert.equal((await post('/api/candidates',{...r,base:-1})).status,400);
+assert.equal((await post('/api/candidates',{...r,evidence:[{url:'javascript:bad',text:'bad'}]})).status,400);
+assert.equal((await post('/api/extract',{url:'https://127.0.0.1/private'})).status,400);
+console.log('PASS: durable write/read, invalid rent/evidence rejected, private-network source rejected. Local test row archived.');

@@ -1,0 +1,4 @@
+# Portable research-worker specification — not native Hermes configuration
+Project root D:/rent/tracker. Prompt: ../prompts/WORKER.md. State: ../STATE.md and ../BACKLOG.json. Skill: ../skills/rental-research/SKILL.md. Tools: filesystem reads, bounded public web search/open, Node checks; write task-scoped outputs/receipts only. No Sites credentials or outgoing communications.
+Role may run sequentially as researcher and independent reviewer in separate fresh contexts; coordinator owns integration. Model: runtime-selected qualified model; none selected for Hermes/Ollama. Fallback: current Codex agent with inherited model. One task, two repair attempts, no paid workload authorized. Escalate to bjack in originating task. No persistent gateway, scheduler, or separate profile home has been provisioned.
+

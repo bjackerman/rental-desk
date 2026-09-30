@@ -1,0 +1,11 @@
+{
+  "task": "M01",
+  "status": "done",
+  "source": "4e44707c2dfa3b4dd5400a6514b690a4846d8193",
+  "version": 6,
+  "deployment": "appgdep_6aafe841ca988191951b2edbff01bfa5",
+  "deploymentStatus": "succeeded",
+  "checks": ["area logic PASS", "TypeScript PASS", "production build PASS", "handoff kit PASS: 8 contracts", "browser: drawn include 406 results", "coordinate include and reloaded table 309", "overlapping exclusion 0; removal 309", "Escape cancel; clear and reset restore 944"],
+  "limitations": ["areas saved per browser, not synced to D1", "active areas hide records without coordinates", "existing external map tiles depend on network"],
+  "next": "R01 research remains ready; no autonomous schedule"
+}

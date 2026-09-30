@@ -1,0 +1,4 @@
+# Runtime discovery — September 19, 2026
+Read-only commands completed: Get-Command hermes,ollama; hermes --help; hermes --version; hermes profile --help; hermes chat --help.
+Hermes v0.21.3 (2026.9.14), upstream c712f06d, Python3.11.15. Executable C:/Users/bjack/AppData/Local/hermes/hermes-agent/venv/Scripts/hermes.exe. Ollama executable found; version/service/catalog not queried.
+CLI supports chat --query-file PATH, --in DIR, --max-turns N, --run-budget SECONDS and profile subcommands. No profile created/switched, credentials read/copied, provider call made, service launched or model qualified. Context, tool support, cost and authentication remain unverified. Bare hermes chat may use an existing unrelated profile; do not dispatch it until project profile selection and H00 qualification. Portable Codex is the fallback. Native profile import configuration is not supplied.

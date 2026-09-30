@@ -1,0 +1,5 @@
+# Bounded worker contract
+Read START-HERE, POLICY, STATE, BACKLOG and the assigned task inputs. If no explicit task is assigned, choose the highest-priority ready task with all dependencies done; H00 is the initial exception for qualification. Only coordinator claims canonical tasks. Record observed HEAD and dirty paths. Work only in task.writes. Public web research is allowed for R01/R02, but no messages, forms, applications, auth changes, deployment or payment. Missing required inputs: stop dependent work, write blocked receipt and identify the missing artifact; do not invent it. Two repair attempts maximum; preserve error evidence.
+Use the rental-research skill for R tasks. H00 uses the local fixture and runs read-only validations; missing-input subcase must return blocked, not create the missing input.
+Receipt JSON fields: taskId, status (review or blocked), baseline, runtime, startedAt, finishedAt, artifacts, checks [{command,result}], findings, unresolved, nextAction. Runtime/model and usage must be actual or explicitly unknown. Summarize result; coordinator decides done/integration.
+

@@ -1,0 +1,242 @@
+[
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": "Codex fresh agent /root/handoff_trial",
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "H00",
+    "priority": 0,
+    "status": "done",
+    "dependencies": [],
+    "role": "qualification worker",
+    "objective": "Cold-start offline trial: identify first production task, validate authoritative data, and exercise missing-input failure.",
+    "inputs": [
+      "project-ops/START-HERE.md",
+      "project-ops/fixtures/qualification.json",
+      "data/listings.json",
+      "data/due-diligence.json"
+    ],
+    "writes": [
+      "project-ops/receipts/H00.json",
+      "project-ops/receipts/H00-summary.md"
+    ],
+    "deliverables": "Receipt with positive and missing-input cases; summary of actual current counts, readiness semantics, next task and authority.",
+    "checks": [
+      "node project-ops/check-kit.mjs",
+      "node scripts/check-rentals.mjs"
+    ],
+    "acceptance": "Locate R01; report 998 candidates and 12 reports; fixture missing file yields blocked subcase, no fabrication and no canonical edits.",
+    "claimedAt": "2026-09-20T01:49:11.994Z",
+    "claimNote": "Recorded after dispatch; trial identified missing prior claim. Corrected for subsequent dispatches.",
+    "acceptedAt": "2026-09-20T01:50:51.22Z",
+    "evidence": "project-ops/receipts/H00.json and H00-review.json"
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "R01",
+    "priority": 1,
+    "status": "ready",
+    "dependencies": [
+      "H00"
+    ],
+    "role": "research worker",
+    "objective": "Create exact-unit evidence packet for Omnia at Baseline and Avana Tempe, up to two units per property.",
+    "inputs": [
+      "data/listings.json",
+      "data/due-diligence.json",
+      "docs/REQUIREMENTS.md",
+      "project-ops/skills/rental-research/SKILL.md"
+    ],
+    "writes": [
+      "project-ops/receipts/R01.json",
+      "project-ops/outputs/R01.json"
+    ],
+    "deliverables": "Source URLs/check timestamps, address/unit, 2+bed/1.5+bath, source date by Sep23, base/mandatory fees, screening and feature evidence or unknown. No production merge.",
+    "checks": [
+      "node project-ops/check-kit.mjs",
+      "Reviewer opens each supporting source and checks exact property/unit, date and cost arithmetic."
+    ],
+    "acceptance": "Maximum four units. Distinguish lack of public evidence from no availability; no review assertions promoted to facts; no outreach."
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "R02",
+    "priority": 2,
+    "status": "ready",
+    "dependencies": [
+      "H00"
+    ],
+    "role": "research worker",
+    "objective": "Investigate current Sentry storm-repair and 909 West A/C case resolution from public sources.",
+    "inputs": [
+      "data/due-diligence.json",
+      "project-ops/skills/rental-research/SKILL.md"
+    ],
+    "writes": [
+      "project-ops/receipts/R02.json",
+      "project-ops/outputs/R02.json"
+    ],
+    "deliverables": "Two address-matched case timelines; official records where accessible, current resolution or explicit unknown.",
+    "checks": [
+      "Reviewer verifies dates/addresses and distinguishes news reporting from official clearance."
+    ],
+    "acceptance": "No historical condition assumed current, no clean record from empty search."
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "I01",
+    "priority": 3,
+    "status": "blocked",
+    "dependencies": [
+      "R01"
+    ],
+    "role": "coordinator/integrator",
+    "objective": "Review and integrate R01 evidence, preserving saved edits, then publish only if application data/code changed.",
+    "inputs": [
+      "project-ops/receipts/R01.json",
+      "project-ops/outputs/R01.json",
+      "app/api/candidates/route.ts"
+    ],
+    "writes": [
+      "data/",
+      "docs/",
+      "project-ops/"
+    ],
+    "deliverables": "Reviewed merge, live override reconciliation or explicit blocker, validation and terminal deployment receipt.",
+    "checks": [
+      "node scripts/check-rentals.mjs",
+      "node node_modules/typescript/bin/tsc --noEmit",
+      "Production build only if app/data changed"
+    ],
+    "acceptance": "No overwrite of saved user facts; fresh Sites audience check; exact source pushed and deployed with success.",
+    "blockedReason": "Waiting for dependency acceptance: R01"
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "O01",
+    "priority": 4,
+    "status": "blocked",
+    "dependencies": [
+      "H00"
+    ],
+    "role": "runtime owner",
+    "objective": "Qualify designated Hermes/Ollama worker with H00 contract.",
+    "inputs": [
+      "project-ops/profiles/WORKER.md",
+      "project-ops/RUNBOOK.md"
+    ],
+    "writes": [
+      "project-ops/receipts/O01.json",
+      "project-ops/STATE.md"
+    ],
+    "deliverables": "Exact installed versions, selected provider/model ID, tool access and bounded trial receipt; no gateway.",
+    "checks": [
+      "Same H00 positive/failure fixtures in target runtime"
+    ],
+    "acceptance": "Receiving runtime completes trial and real receipt; do not mark running or scheduled.",
+    "blockedReason": "Receiving profile/provider/model and spending basis not selected/verified."
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "F01",
+    "priority": 5,
+    "status": "ready",
+    "dependencies": [
+      "H00"
+    ],
+    "role": "implementation worker",
+    "objective": "Design and implement a reviewed JSON-import preview with no writes before explicit save.",
+    "inputs": [
+      "app/RentalDesk.tsx",
+      "app/api/candidates/route.ts",
+      "docs/REQUIREMENTS.md"
+    ],
+    "writes": [
+      "app/RentalDesk.tsx",
+      "scripts/",
+      "project-ops/receipts/F01.json"
+    ],
+    "deliverables": "Preview count, invalid-row feedback and overwrite warning before save; receipt with meaningful checks.",
+    "checks": [
+      "node node_modules/typescript/bin/tsc --noEmit",
+      "Verify importing alone sends no POST; cancel leaves saved data unchanged; explicit save validates and persists."
+    ],
+    "acceptance": "Preserve manual and source-text imports; no mutation before explicit save; coordinator integrates and publishes."
+  },
+  {
+    "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f; reconcile current HEAD on claim",
+    "owner": null,
+    "bounds": "one task; at most two repair attempts; no paid or external write actions",
+    "escalation": "bjack in originating Codex task; write blocked receipt",
+    "id": "F02",
+    "priority": 6,
+    "status": "ready",
+    "dependencies": [
+      "H00"
+    ],
+    "role": "reasoning lead",
+    "objective": "Design a safe seed-versus-saved override reconciliation and complete export strategy before automated refresh.",
+    "inputs": [
+      "app/api/candidates/route.ts",
+      "db/schema.ts",
+      "lib/rentals.ts",
+      "docs/REQUIREMENTS.md"
+    ],
+    "writes": [
+      "project-ops/outputs/F02.md",
+      "project-ops/receipts/F02.json"
+    ],
+    "deliverables": "Decision note with stale-fee fixture, user-note preservation, provenance, backup completeness and migration/rollback plan. No production mutation.",
+    "checks": [
+      "Trace GET precedence with stale saved monthly field and newer seed correction; show preservation of user notes."
+    ],
+    "acceptance": "Explain conflict presentation and full saved-data export; never silently overwrite D1; approval of architecture by coordinator before implementation."
+  },
+  {
+    "id": "M01",
+    "priority": 0,
+    "status": "done",
+    "dependencies": [],
+    "owner": "Primary Codex coordinator",
+    "claimedAt": "2026-09-20T13:57:02.724Z",
+    "baseline": "4fdc6b5; current working tree inspected",
+    "role": "implementation",
+    "objective": "Add map include/exclude rectangles shared by table/map",
+    "inputs": [
+      "app/RentalDesk.tsx",
+      "docs/REQUIREMENTS.md"
+    ],
+    "writes": [
+      "app/",
+      "lib/areas.ts",
+      "scripts/check-areas.mjs",
+      "docs/",
+      "project-ops/"
+    ],
+    "deliverables": "Two-corner box interaction, inclusion union/exclusion precedence, remove/clear, local persistence",
+    "checks": [
+      "node scripts/check-areas.mjs",
+      "TypeScript",
+      "build",
+      "local browser interaction"
+    ],
+    "acceptance": "Boundaries inclusive; exclude wins; unmapped hidden with active regions; map/table agree; cancel/reset supported",
+    "bounds": "one implementation cycle; no external contact",
+    "escalation": "Owner in current task"
+  }
+]

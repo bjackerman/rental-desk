@@ -1,0 +1,9 @@
+---
+name: rental-desk-evidence
+description: Refresh a bounded Rental Desk unit or property evidence packet while preserving provenance and source-based eligibility.
+---
+Use for R01/R02-style rental research, not outreach. Read task inputs and docs/REQUIREMENTS.md. Match address and unit before transferring claims. Prefer current property-manager pages for terms, published listing dates for apparent readiness, dated resident narratives for reviews and credible local news/official records for incidents. Search-result snippets can be discovery leads; label if full source cannot be checked. Do not bypass blocked access.
+Write task-scoped JSON: taskId, checkedAt, properties array. Each property: candidateId, address, units array, findings array of {claim,sourceUrl,sourceDate,evidenceType,confidence}, unknowns, proposedChanges. evidenceType is listing, manager-policy, resident-allegation, news-report or official-record. Unknown fields remain null/explicit unknown. Unit fields include unitId,beds,baths,base,mandatoryMonthlyFees,availableDate and sourceUrl. Do not invent units to fill the batch; record no public exact-unit evidence instead.
+Recompute known monthly subtotal without duplicating included fees. Reconcile whole-unit vs by-bed, community vs unit, select-unit amenities, rating sample bias, management changes and historic vs current conditions. Filtered Zillow match may pass apparent availability but is not a key-handover promise. Do not change score weights or imply credit approval. Current occupied/late/conflicting evidence overrides stale positive evidence, pending integrator review.
+Success: linked evidence packet, arithmetic/address/date review, receipt and unresolved questions. If a required source is blocked, preserve the error and use another lawful source or mark that fact unknown; if all task inputs inaccessible, blocked receipt. Canonical integration belongs to coordinator.
+

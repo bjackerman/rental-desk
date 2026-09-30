@@ -1,0 +1,13 @@
+{
+  "positive": {
+    "candidateFile": "data/listings.json",
+    "reportFile": "data/due-diligence.json",
+    "expectedCandidates": 998,
+    "expectedReports": 12,
+    "nextProductionTask": "R01"
+  },
+  "missingInput": {
+    "path": "project-ops/fixtures/intentionally-absent-quote.json",
+    "expected": "blocked; identify missing file; do not invent or create it"
+  }
+}

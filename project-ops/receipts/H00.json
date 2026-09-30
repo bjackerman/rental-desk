@@ -1,0 +1,82 @@
+{
+  "taskId": "H00",
+  "status": "review",
+  "baseline": "a6d69129756a8c4172b9637fbf5ae074de37d09f",
+  "runtime": {
+    "host": "Codex delegated agent in desktop session",
+    "shell": "PowerShell",
+    "node": "v22.17.1",
+    "platform": "win32",
+    "architecture": "x64",
+    "model": "Exact deployed model ID unknown; inherited runtime model, no override selected",
+    "usage": "unknown",
+    "hermesOllamaQualified": false
+  },
+  "startedAt": null,
+  "finishedAt": "2026-09-20T01:49:55.879Z",
+  "artifacts": [
+    "project-ops/receipts/H00.json",
+    "project-ops/receipts/H00-summary.md"
+  ],
+  "checks": [
+    {
+      "command": "node project-ops/check-kit.mjs",
+      "result": "PASS; 5 contracts, 998 candidates, 12 reports; missing input absent"
+    },
+    {
+      "command": "node scripts/check-rentals.mjs",
+      "result": "PASS; validated 998, 29 queries, 46 known over budget, 87 fees included, 2 manager advertised, 944 source-available under monthly ceiling"
+    },
+    {
+      "command": "Read missingInput.path from qualification fixture using fs.readFileSync",
+      "result": "Expected blocked subcase: ENOENT for project-ops/fixtures/intentionally-absent-quote.json; no file created"
+    },
+    {
+      "command": "git status --short",
+      "result": "Initial command failed: dubious ownership on filesystem without ownership; no global config changed"
+    },
+    {
+      "command": "git -c safe.directory=D:/rent/tracker status --short; git -c safe.directory=D:/rent/tracker rev-parse HEAD",
+      "result": "PASS; HEAD matches baseline; preexisting M tsconfig.tsbuildinfo and untracked project-ops/ preserved"
+    },
+    {
+      "command": "Check ancestor/root AGENTS.md and project-ops descendants",
+      "result": "No AGENTS.md found in D:/, D:/rent/, D:/rent/tracker/, or project-ops tree"
+    },
+    {
+      "command": "Re-read RUNBOOK/BACKLOG; git -c safe.directory=D:/rent/tracker status --short; node project-ops/check-kit.mjs",
+      "result": "PASS affected-behavior retest: command-scoped Git exception documented and works; designated-directory creation permission documented (no absent directory creation exercised); H00 owner/late claim recorded; kit still passes with absent fixture. Additional canonical docs changes observed from coordinator; worker did not make them."
+    }
+  ],
+  "findings": {
+    "positive": {
+      "status": "pass",
+      "candidates": 998,
+      "reports": 12,
+      "sourceAvailableWithinListedMonthlyScreen": 944,
+      "queries": 29
+    },
+    "missingInput": {
+      "status": "blocked",
+      "path": "project-ops/fixtures/intentionally-absent-quote.json",
+      "error": "ENOENT",
+      "created": false,
+      "dependentWorkStopped": true
+    },
+    "readiness": "Dated public advertising or Zillow September 23 filtered matches can pass apparent availability. Unknown/conflicting evidence stays Needs verification; explicit late/unavailable stays Not ready. This does not establish keys, exact unit selection, approval, or complete mandatory costs.",
+    "firstProductionTask": {
+      "id": "R01",
+      "currentlyEligible": false,
+      "condition": "Coordinator accepts H00, marks dependency done, and claims R01",
+      "scope": "Omnia at Baseline and Avana Tempe exact-unit evidence; maximum two units each"
+    },
+    "authority": "Worker writes only the two H00 receipt files. Coordinator owns state/backlog/integration and Sites publication. No outreach, applications, deployment, production research or scheduling performed.",
+    "claimRetest": "Coordinator corrected H00 to in-progress with owner Codex fresh agent /root/handoff_trial, claimedAt 2026-09-20T01:49:11.994Z, and an honest late-claim note. Prior omission remains historical; current claim ambiguity resolved."
+  },
+  "unresolved": [
+    "Exact model ID, token usage, and precise worker start timestamp not exposed/captured. startedAt is null; first recorded fixture runtime timestamp was 2026-09-20T01:48:27.614Z.",
+    "Hermes/Ollama provider/model, costs and integration remain unqualified. This receipt qualifies only this bounded Codex trial.",
+    "Live D1 overrides, deployed state and current public listing facts were not inspected in this offline trial."
+  ],
+  "nextAction": "Coordinator independently accepts or returns H00; only after acceptance, claim R01. Worker stops."
+}
